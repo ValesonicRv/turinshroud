@@ -4,6 +4,25 @@
    e alle schede d'archivio forense usate nella sindonologia.
    ========================================================================== */
 
+/* width 
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track 
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+ 
+/* Handle 
+::-webkit-scrollbar-thumb {
+  background: #888; 
+}
+
+/* Handle on hover 
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+} */
 :root {
   --linen: #eee5cd;
   --linen-dark: #ded0aa;
@@ -42,6 +61,7 @@ body {
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,7 +233,7 @@ body::before {
   position: absolute;
   inset: 0;
   background-image: linear-gradient(180deg, rgba(16,12,7,0.55) 0%, rgba(16,12,7,0.35) 40%, rgba(16,12,7,0.85) 100%),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Shroudofturin.jpg");
+    url("shroud2.png");
   background-size: cover;
   background-position: center 20%;
   filter: sepia(35%) contrast(1.05);
@@ -233,7 +253,7 @@ body::before {
   letter-spacing: 0.35em;
   text-transform: uppercase;
   font-size: 0.72rem;
-  color: bisque;
+  color: var(--gold-bright);
   margin: 0 0 22px;
   opacity: 0;
   animation: fadeUp 1s ease 0.2s forwards;
@@ -599,6 +619,310 @@ body::before {
    Footer
    ========================================================================== */
 
+/* ==========================================================================
+   Sezione A — Portfolio personale + libro
+   ========================================================================== */
+
+.portfolio {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 44px;
+  align-items: start;
+  padding: 70px 0 30px;
+}
+
+@media (max-width: 680px) {
+  .portfolio { grid-template-columns: 1fr; }
+}
+
+.portfolio-photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 4px;
+  background: linear-gradient(150deg, var(--sepia-deep), var(--sepia) 60%, var(--gold) 130%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--linen);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-info .kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 12px;
+}
+
+.portfolio-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin: 0 0 4px;
+}
+
+.portfolio-info .role {
+  font-style: italic;
+  color: var(--sepia);
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+}
+
+.portfolio-info p {
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sepia-deep);
+  background: var(--linen-dark);
+  border: 1px solid var(--line-strong);
+  padding: 6px 12px;
+  border-radius: 2px;
+}
+
+.book-showcase {
+  padding: 40px 0 110px;
+}
+
+.book-showcase > .kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 20px;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 34px;
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 680px) {
+  .book-card { grid-template-columns: 1fr; }
+}
+
+.book-cover {
+  aspect-ratio: 2 / 3;
+  border-radius: 2px;
+  background: linear-gradient(165deg, var(--sepia-deep) 0%, var(--rust) 100%);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 20px;
+  color: var(--linen);
+  box-shadow: 0 10px 26px rgba(23,16,8,0.3);
+}
+
+.book-cover .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.book-cover .cover-title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.book-details h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin: 0 0 6px;
+}
+
+.book-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+
+.book-details p.synopsis {
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--sepia-deep);
+  padding: 12px 20px;
+  border-radius: 2px;
+  border: 1px solid var(--sepia-deep);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Sezione B — Pubblicazioni
+   ========================================================================== */
+
+.pub-grid,
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  padding: 60px 0 120px;
+}
+
+@media (max-width: 720px) {
+  .pub-grid, .material-grid { grid-template-columns: 1fr; }
+}
+
+.pub-card,
+.material-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.pub-card h3,
+.material-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pub-card p,
+.material-card p {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0;
+  flex: 1;
+}
+
+.pub-card .btn,
+.material-card .btn {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.material-card .btn {
+  background: transparent;
+  color: var(--sepia-deep);
+  border-color: var(--line-strong);
+}
+
+.material-card .btn:hover {
+  background: var(--sepia-deep);
+  color: var(--paper);
+  border-color: var(--sepia-deep);
+}
+
+/* ==========================================================================
+   Sezione D — Video
+   ========================================================================== */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px;
+  padding: 60px 0 120px;
+}
+
+@media (max-width: 780px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+
+.video-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--sepia-deep);
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-info {
+  padding: 20px 22px 24px;
+}
+
+.video-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.video-info p {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
 footer.site-footer {
   background: var(--sepia-deep);
   color: var(--linen-dark);
@@ -652,4 +976,487 @@ footer.site-footer {
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   color: rgba(238,229,205,0.55);
+}
+
+/* ==========================================================================
+   Sezione A — Profilo / Portfolio
+   ========================================================================== */
+
+.profile {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 70px 0 30px;
+  flex-wrap: wrap;
+}
+
+.profile-photo {
+  flex: 0 0 200px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--sepia) 0%, var(--sepia-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--linen);
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 600;
+  border: 4px solid var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.profile-text {
+  flex: 1 1 380px;
+  min-width: 280px;
+}
+
+.profile-text .kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 12px;
+}
+
+.profile-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin: 0 0 6px;
+}
+
+.profile-role {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--sepia);
+  font-size: 1.1rem;
+  margin: 0 0 18px;
+}
+
+.profile-text p.bio {
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+  max-width: 620px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sepia-deep);
+  background: var(--linen-dark);
+  border: 1px solid var(--line-strong);
+  padding: 6px 12px;
+  border-radius: 30px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 70px 0 6px;
+}
+
+.section-title + p.section-sub {
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin: 0 0 34px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  padding-bottom: 20px;
+}
+
+.portfolio-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 26px 24px;
+}
+
+.portfolio-item .num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.portfolio-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 8px 0 8px;
+}
+
+.portfolio-item p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Vetrina del libro */
+
+.book-section {
+  margin-top: 30px;
+  padding: 48px 0 110px;
+  border-top: 1px solid var(--line);
+}
+
+.book-showcase {
+  display: flex;
+  gap: 46px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 40px;
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.book-cover {
+  flex: 0 0 220px;
+  width: 220px;
+  height: 320px;
+  position: relative;
+  background: linear-gradient(160deg, #7a5a3c 0%, var(--sepia-deep) 75%);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 14px 30px rgba(23,16,8,0.35), inset -6px 0 12px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 26px 18px;
+  color: var(--linen);
+}
+
+.book-cover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: rgba(0,0,0,0.25);
+}
+
+.book-cover .book-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+
+.book-cover h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.book-cover .book-motif {
+  width: 46px;
+  height: 1px;
+  background: var(--gold-bright);
+  margin: 18px auto;
+}
+
+.book-cover .book-author {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--linen-dark);
+}
+
+.book-info {
+  flex: 1 1 320px;
+  min-width: 260px;
+}
+
+.book-info .kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 10px;
+}
+
+.book-info h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 0 0 6px;
+}
+
+.book-info .book-tagline {
+  font-style: italic;
+  color: var(--sepia);
+  margin: 0 0 18px;
+}
+
+.book-info p.synopsis {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.book-info .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--rust);
+  padding: 12px 20px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.book-info .cta:hover { background: var(--sepia-deep); }
+
+/* ==========================================================================
+   Sezione B — Pubblicazioni
+   ========================================================================== */
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pub-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pub-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.pub-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--sepia);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.pub-venue {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+.pub-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.pub-card p {
+  color: var(--ink-soft);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.pub-link {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--rust);
+  border-bottom: 1px solid var(--rust);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.pub-link:hover { color: var(--sepia-deep); border-color: var(--sepia-deep); }
+
+/* ==========================================================================
+   Sezione C — Materiali didattici
+   ========================================================================== */
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.material-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+}
+
+.material-card .material-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--linen-dark);
+  color: var(--sepia-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.material-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.material-card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.material-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--rust);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.material-link:hover { color: var(--sepia-deep); }
+
+/* ==========================================================================
+   Sezione D — Video
+   ========================================================================== */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.video-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.video-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000;
+}
+
+.video-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  padding: 18px 22px 22px;
+}
+
+.video-caption .video-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.video-caption h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0;
+  line-height: 1.25;
+}
+
+
+/* ==========================================================================
+   Sezione D — Video
+   ========================================================================== */
+ 
+.video-grid {
+  padding: 60px 0 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+ 
+@media (max-width: 860px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+ 
+.video-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 28px 28px 26px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset;
+}
+ 
+.video-card .record-desc {
+  margin-bottom: 18px;
+}
+ 
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--sepia-deep);
+}
+ 
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
